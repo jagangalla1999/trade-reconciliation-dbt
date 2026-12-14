@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: stg_front_office_trades
+    description: Front-office trade bookings, typed and standardised.
+    columns:
+      - name: trade_id
+        tests: [unique, not_null]
+      - name: side
+        tests:
+          - accepted_values:
+              arguments: {values: ['BUY', 'SELL']}
+      - name: quantity
+        tests: [not_null]
+
+  - name: stg_back_office_trades
+    description: Custodian feed with counterparty codes mapped to front-office codes.
+    columns:
+      - name: trade_id
+        tests: [unique, not_null]
+      - name: counterparty_code
+        description: Null means the custodian code is missing from the mapping table.
+        tests: [not_null]
+
+  - name: int_trade_pairs
+    description: Both sides of every trade, joined on trade_id.
+    columns:
+      - name: trade_id
+        tests: [unique, not_null]
+
+  - name: fct_reconciliation_breaks
+    description: One row per break per trade, with exposure and age.
+    columns:
+      - name: break_type
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['missing_in_back_office', 'missing_in_front_office', 'quantity_mismatch',
+                         'price_mismatch', 'settle_date_mismatch', 'counterparty_mismatch']
+      - name: exposure_usd
+        tests: [not_null]
+
+  - name: rpt_break_summary
+    description: Daily control report by break type.
+  - name: rpt_match_rate
+    description: Headline match-rate KPI.
