@@ -1,0 +1,7 @@
+{
+  "missing_in_back_office": 18,
+  "quantity_mismatch": 14,
+  "price_mismatch": 11,
+  "settle_date_mismatch": 9,
+  "missing_in_front_office": 6
+}
