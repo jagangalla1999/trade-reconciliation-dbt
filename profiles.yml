@@ -1,0 +1,7 @@
+trade_recon:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: recon.duckdb
+      threads: 4

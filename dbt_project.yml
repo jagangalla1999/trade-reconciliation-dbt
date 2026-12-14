@@ -1,0 +1,29 @@
+name: trade_recon
+version: "1.0.0"
+config-version: 2
+profile: trade_recon
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+vars:
+  price_tolerance: 0.0001     # relative price difference allowed (1 bp)
+  as_of_date: "2026-11-30"
+
+models:
+  trade_recon:
+    staging:      {+materialized: view}
+    intermediate: {+materialized: view}
+    marts:        {+materialized: table}
+
+seeds:
+  trade_recon:
+    front_office_trades:
+      +column_types: {trade_date: date, settle_date: date}
+    back_office_trades:
+      +column_types: {trade_date: date, settle_date: date}
+
+flags:
+  send_anonymous_usage_stats: false
